@@ -21,3 +21,44 @@ html {
 ::-webkit-scrollbar-thumb {
   background: #000000;
 }
+
+/* Concept sites are designed at full size, so the main site's page zoom is switched off for them.
+   ConceptShell adds this class on the client; scripts/prerender.mjs adds it to pre-rendered pages. */
+html.concept-root {
+  zoom: 1;
+}
+html.concept-root::-webkit-scrollbar-track {
+  background: transparent;
+  border-left: 0;
+}
+html.concept-root::-webkit-scrollbar-thumb {
+  background: #6b7280;
+}
+
+/* Sections of the company pages rise into place as they scroll into view. Driven by the
+   scroll position alone, so the content is always in the HTML and never hidden from
+   anything that reads the page without running it. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: tcc-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+/* The founder picked on a phone, on the home page. */
+@keyframes founder-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes tcc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}

@@ -13,8 +13,8 @@ const globalRevealProps = {
 const allProjects = [
     {
         id: 'spear',
-        title: 'Spear - All-in-One Hospitality Management Software: Hotel PMS & Restaurant POS',
-        to: '/project/spear',
+        title: 'Spear OS: hotel and restaurant software',
+        to: '/products/spear-os/',
         image: '/spear-showcase.png'
     },
     {
@@ -25,9 +25,9 @@ const allProjects = [
     },
     {
         id: 'ecommerce',
-        title: 'HRIS Command Center',
-        to: '/project/hris-command-center',
-        image: '/image(5).png'
+        title: 'TCC OS',
+        to: '/products/tccos/demo/',
+        image: '/wall/tccos-film-2.webp'
     },
     {
         id: 'booking',
@@ -67,7 +67,7 @@ const RelatedProjects = ({ currentProject, isDarkTheme = false }) => {
                     <p className={`font-mono text-sm uppercase max-w-md mt-4 transition-colors duration-300 ${
                         isDarkTheme ? 'text-slate-400' : 'text-gray-500'
                     }`}>
-                        A selection of other engineered platforms and high-performance digital assets built for modern enterprises.
+                        Other systems we have built.
                     </p>
                 </motion.div>
                 

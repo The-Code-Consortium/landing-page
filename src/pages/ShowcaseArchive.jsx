@@ -1,135 +1,61 @@
 import { useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { LABEL, Screen, TEXT_LINK } from '../components/ProductBits.jsx';
+import { LAB, productBySlug } from '../company.js';
 
-const MotionLink = motion(Link);
+const DOTS = 'bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]';
 
-const globalRevealProps = {
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: false, amount: 0.3 },
-  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] }
-};
-
+// The Lab: experiments built to test an idea, each one a working demo.
 export default function ShowcaseArchive() {
+  const tccos = productBySlug('tccos');
+
   useEffect(() => {
-    document.title = "Project Archive | The Code Consortium";
     window.scrollTo(0, 0);
   }, []);
 
   return (
-    <div className="font-sans text-black bg-gray-50 min-h-screen flex flex-col relative selection:bg-black selection:text-white">
+    <div className="relative flex min-h-screen flex-col bg-gray-50 font-sans text-black selection:bg-black selection:text-white">
       <Navbar />
-
-      <main className="flex-grow max-w-screen-2xl mx-auto border-l border-r border-gray-300 bg-white pt-24 w-full">
-        {/* Header Section */}
-        <motion.div
-          className="p-6 md:p-16 border-b border-gray-300"
-          {...globalRevealProps}
-        >
-          <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-black">Project Archive</h1>
-          <p className="font-mono text-sm text-gray-500 uppercase max-w-md mt-4">
-            A comprehensive selection of engineered platforms and high-performance digital assets built for modern enterprises.
+      <main className="mx-auto w-full max-w-screen-2xl flex-grow border-l border-r border-gray-300 bg-white pt-20">
+        <div className="grid gap-6 border-b border-gray-300 px-6 py-20 md:grid-cols-2 md:items-end md:px-16 md:py-28">
+          <div>
+            <p className={`${LABEL} mb-5`}>Lab</p>
+            <h1 className="text-5xl font-bold tracking-tight md:text-7xl">Experiments</h1>
+          </div>
+          <p className="max-w-xl text-gray-600 md:text-lg">
+            Ideas we built to test. Each one is a working demo with sample data, yours to try.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Project Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 p-6 md:p-8">
-          <MotionLink
-            className="block flex flex-col group hover:bg-gray-50 transition-colors bg-white overflow-hidden border border-gray-300"
-            to="/project/spear"
-            {...globalRevealProps}
-          >
-            <div className="p-6 md:p-8 overflow-hidden w-full h-48 md:h-64 border-b border-gray-300 flex items-center justify-center bg-gray-50/50">
-              <img
-                alt="Spear Hospitality Management"
-                className="w-full h-full object-contain group-hover:scale-110 transition-all duration-500 ease-in-out"
-                src="/spear-showcase.png"
-              />
-            </div>
-            <div className="p-8 flex flex-col justify-between">
-              <div className="flex justify-between items-start mb-6">
-                <h3 className="font-bold text-lg group-hover:underline decoration-2 underline-offset-4">Spear - Hotel PMS & Restaurant POS</h3>
-                <span className="material-symbols-outlined text-gray-300 group-hover:text-black transition-colors">arrow_outward</span>
-              </div>
-              <div className="font-mono text-xs tracking-widest uppercase text-gray-500 group-hover:text-black transition-colors mt-auto">
-                DETAILS <span className="inline-block transition-transform duration-300 group-hover:translate-x-1.5">→</span>
-              </div>
-            </div>
-          </MotionLink>
-          <MotionLink
-            className="block flex flex-col group hover:bg-gray-50 transition-colors bg-white overflow-hidden border border-gray-300"
-            to="/project/bakery-os"
-            {...globalRevealProps}
-          >
-            <div className="p-6 md:p-8 overflow-hidden w-full h-48 md:h-64 border-b border-gray-300 flex items-center justify-center bg-gray-50/50">
-              <img
-                alt="BakeryOS Cashier Portal"
-                className="w-full h-full object-contain group-hover:scale-110 transition-all duration-500 ease-in-out"
-                src="/bakery-showcase.png"
-              />
-            </div>
-            <div className="p-8 flex flex-col justify-between">
-              <div className="flex justify-between items-start mb-6">
-                <h3 className="font-bold text-lg group-hover:underline decoration-2 underline-offset-4">BakeryOS Cashier Portal</h3>
-                <span className="material-symbols-outlined text-gray-300 group-hover:text-black transition-colors">arrow_outward</span>
-              </div>
-              <div className="font-mono text-xs tracking-widest uppercase text-gray-500 group-hover:text-black transition-colors mt-auto">
-                DETAILS <span className="inline-block transition-transform duration-300 group-hover:translate-x-1.5">→</span>
-              </div>
-            </div>
-          </MotionLink>
+        <ul className="grid grid-cols-1 md:grid-cols-2">
+          {LAB.map((item, index) => (
+            <li key={item.path} className={`border-b border-gray-300 ${index % 2 === 0 ? 'md:border-r' : ''}`}>
+              <Link to={item.path} className="group flex h-full flex-col gap-5 p-6 md:p-12">
+                <span className={`block p-6 md:p-10 ${DOTS}`}>
+                  <span className="block transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1">
+                    <Screen shot={{ src: item.image, alt: item.alt, width: 1600, height: 740 }} />
+                  </span>
+                </span>
+                <span className={LABEL}>Lab demo</span>
+                <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{item.name}</h2>
+                <span className="max-w-md text-gray-600">{item.line}</span>
+                <span className={`${TEXT_LINK} mt-auto`}>Open the demo →</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-          <MotionLink
-            className="block flex flex-col group hover:bg-gray-50 transition-colors bg-white overflow-hidden border border-gray-300"
-            to="/project/hris-command-center"
-            {...globalRevealProps}
-          >
-            <div className="p-6 md:p-8 overflow-hidden w-full h-48 md:h-64 border-b border-gray-300 flex items-center justify-center bg-gray-50/50">
-              <img
-                alt="HRIS Command Center"
-                className="w-full h-full object-contain group-hover:scale-110 transition-all duration-500 ease-in-out"
-                src="/image(5).png"
-              />
-            </div>
-            <div className="p-8 flex flex-col justify-between">
-              <div className="flex justify-between items-start mb-6">
-                <h3 className="font-bold text-lg group-hover:underline decoration-2 underline-offset-4">HRIS Command Center</h3>
-                <span className="material-symbols-outlined text-gray-300 group-hover:text-black transition-colors">arrow_outward</span>
-              </div>
-              <div className="font-mono text-xs tracking-widest uppercase text-gray-500 group-hover:text-black transition-colors mt-auto">
-                DETAILS <span className="inline-block transition-transform duration-300 group-hover:translate-x-1.5">→</span>
-              </div>
-            </div>
-          </MotionLink>
-
-          <MotionLink
-            className="block flex flex-col group hover:bg-gray-50 transition-colors bg-white overflow-hidden border border-gray-300"
-            to="/project/bespoke-salon"
-            {...globalRevealProps}
-          >
-            <div className="p-6 md:p-8 overflow-hidden w-full h-48 md:h-64 border-b border-gray-300 flex items-center justify-center bg-gray-50/50">
-              <img
-                alt="Bespoke Salon Portal"
-                className="w-full h-full object-contain group-hover:scale-110 transition-all duration-500 ease-in-out"
-                src="/salon-showcase.png"
-              />
-            </div>
-            <div className="p-8 flex flex-col justify-between">
-              <div className="flex justify-between items-start mb-6">
-                <h3 className="font-bold text-lg group-hover:underline decoration-2 underline-offset-4">Bespoke Salon Portal</h3>
-                <span className="material-symbols-outlined text-gray-300 group-hover:text-black transition-colors">arrow_outward</span>
-              </div>
-              <div className="font-mono text-xs tracking-widest uppercase text-gray-500 group-hover:text-black transition-colors mt-auto">
-                DETAILS <span className="inline-block transition-transform duration-300 group-hover:translate-x-1.5">→</span>
-              </div>
-            </div>
-          </MotionLink>
+        <div className="flex flex-col gap-4 px-6 py-10 md:flex-row md:items-center md:justify-between md:px-16">
+          <p className="max-w-2xl text-gray-600">
+            Looking for the workforce system? {tccos.name} has grown out of the Lab into a product of its own.
+          </p>
+          <Link className={TEXT_LINK} to={tccos.path}>
+            About {tccos.name} →
+          </Link>
         </div>
       </main>
-
       <Footer />
     </div>
   );
